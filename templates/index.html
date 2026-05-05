@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>办公室段子生成器 - 职场人的快乐源泉</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <span class="logo">🫠</span>
+            <h1>办公室段子生成器</h1>
+            <p class="subtitle">输入一个主题，生成三个让打工人会心一笑的段子</p>
+        </header>
+
+        <div class="input-section">
+            <div class="input-wrapper">
+                <input
+                    type="text"
+                    id="topicInput"
+                    placeholder="比如：需求评审、周报、站会、甲方..."
+                    autocomplete="off"
+                    maxlength="20"
+                >
+                <button id="generateBtn" onclick="generateJokes()">
+                    <span id="btnText">生成段子</span>
+                    <span id="btnLoading" class="hidden">生成中...</span>
+                </button>
+            </div>
+            <div class="suggestions">
+                <span>试试这些：</span>
+                <button class="tag" onclick="quickTopic('需求变更')">需求变更</button>
+                <button class="tag" onclick="quickTopic('周报')">周报</button>
+                <button class="tag" onclick="quickTopic('站会')">站会</button>
+                <button class="tag" onclick="quickTopic('甲方')">甲方</button>
+                <button class="tag" onclick="quickTopic('晋升')">晋升</button>
+                <button class="tag" onclick="quickTopic('跳槽')">跳槽</button>
+            </div>
+        </div>
+
+        <div id="jokesSection" class="jokes-section hidden">
+            <div class="joke-card card-1">
+                <div class="card-emoji">😂</div>
+                <p class="joke-text" id="joke1"></p>
+                <div class="card-badge">段子一</div>
+            </div>
+            <div class="joke-card card-2">
+                <div class="card-emoji">🤣</div>
+                <p class="joke-text" id="joke2"></p>
+                <div class="card-badge">段子二</div>
+            </div>
+            <div class="joke-card card-3">
+                <div class="card-emoji">😆</div>
+                <p class="joke-text" id="joke3"></p>
+                <div class="card-badge">段子三</div>
+            </div>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+            <div class="empty-emoji">☕</div>
+            <p>输入主题，获取今日份办公室快乐</p>
+            <p class="empty-sub">段子来自打工人的真实血泪史</p>
+        </div>
+
+        <div id="errorMsg" class="error-msg hidden"></div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

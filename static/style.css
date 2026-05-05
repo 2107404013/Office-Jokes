@@ -1,0 +1,310 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0f0f1a;
+    --card-bg: #1a1a2e;
+    --text: #e0e0e0;
+    --text-secondary: #8888aa;
+    --accent: #7c5cfc;
+    --accent-glow: #7c5cfc66;
+    --card-1: #ff6b6b;
+    --card-2: #ffa94d;
+    --card-3: #51cf66;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(124, 92, 252, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(255, 107, 107, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(81, 207, 102, 0.05) 0%, transparent 50%);
+}
+
+.container {
+    width: 100%;
+    max-width: 680px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.logo {
+    font-size: 56px;
+    display: block;
+    margin-bottom: 12px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #c4b5fd, #7c5cfc, #f9a8d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* Input Section */
+.input-section {
+    margin-bottom: 28px;
+}
+
+.input-wrapper {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.input-wrapper input {
+    flex: 1;
+    padding: 14px 18px;
+    font-size: 16px;
+    border: 2px solid #2a2a4a;
+    border-radius: 14px;
+    background: var(--card-bg);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-wrapper input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.input-wrapper input::placeholder {
+    color: #555;
+}
+
+.input-wrapper button {
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 14px;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+    white-space: nowrap;
+}
+
+.input-wrapper button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+.input-wrapper button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.input-wrapper button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Suggestions */
+.suggestions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.suggestions > span {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.tag {
+    padding: 6px 14px;
+    font-size: 13px;
+    border: 1px solid #2a2a4a;
+    border-radius: 20px;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(124, 92, 252, 0.1);
+}
+
+/* Joke Cards */
+.jokes-section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    animation: fadeInUp 0.5s ease;
+}
+
+.jokes-section.hidden {
+    display: none;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.joke-card {
+    position: relative;
+    padding: 24px 28px;
+    border-radius: 16px;
+    background: var(--card-bg);
+    border-left: 4px solid;
+    overflow: hidden;
+    animation: fadeInUp 0.5s ease backwards;
+}
+
+.joke-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    opacity: 0.04;
+}
+
+.card-1 {
+    border-left-color: var(--card-1);
+    animation-delay: 0.1s;
+}
+.card-1::before {
+    background: var(--card-1);
+}
+
+.card-2 {
+    border-left-color: var(--card-2);
+    animation-delay: 0.2s;
+}
+.card-2::before {
+    background: var(--card-2);
+}
+
+.card-3 {
+    border-left-color: var(--card-3);
+    animation-delay: 0.3s;
+}
+.card-3::before {
+    background: var(--card-3);
+}
+
+.card-emoji {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.joke-text {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text);
+    position: relative;
+    z-index: 1;
+}
+
+.card-badge {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-secondary);
+    transition: opacity 0.3s;
+}
+
+.empty-state.hidden {
+    display: none;
+}
+
+.empty-emoji {
+    font-size: 64px;
+    margin-bottom: 16px;
+    opacity: 0.6;
+}
+
+.empty-state p {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.empty-sub {
+    font-size: 13px;
+    opacity: 0.6;
+}
+
+/* Error */
+.error-msg {
+    text-align: center;
+    padding: 12px 20px;
+    margin-top: 16px;
+    background: rgba(255, 107, 107, 0.12);
+    border: 1px solid rgba(255, 107, 107, 0.3);
+    border-radius: 12px;
+    color: #ff6b6b;
+    font-size: 14px;
+}
+
+.error-msg.hidden {
+    display: none;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .input-wrapper {
+        flex-direction: column;
+    }
+
+    .input-wrapper button {
+        padding: 14px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .joke-card {
+        padding: 18px 20px;
+    }
+}
